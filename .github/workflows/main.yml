@@ -10,6 +10,116 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - name: Put files in their folders
+        run: |
+          set -e
+          # The web upload put every file at the top level. Move each one to its place.
+          mkdir -p gradle/wrapper app/src/main/java/ir/golgoli/morning app/src/main/assets/fonts \
+            app/src/main/res/drawable app/src/main/res/mipmap-anydpi-v26 \
+            app/src/main/res/values app/src/main/res/values-v27 app/src/main/res/values-v29
+          mvi() { if [ -f "$1" ]; then mv -f "$1" "$2"; fi; }
+          mvi gradle-wrapper.jar gradle/wrapper/
+          mvi gradle-wrapper.properties gradle/wrapper/
+          mvi golgoli-family.jks app/
+          mvi AndroidManifest.xml app/src/main/
+          mvi MainActivity.java app/src/main/java/ir/golgoli/morning/
+          mvi index.html app/src/main/assets/
+          mvi OFL.txt app/src/main/assets/fonts/
+          for f in Vazirmatn-*.woff2; do mvi "$f" app/src/main/assets/fonts/; done
+          mvi ic_launcher_foreground.xml app/src/main/res/drawable/
+          mvi ic_launcher.xml app/src/main/res/mipmap-anydpi-v26/
+          mvi ic_launcher_round.xml app/src/main/res/mipmap-anydpi-v26/
+          mvi colors.xml app/src/main/res/values/
+          mvi strings.xml app/src/main/res/values/
+          rm -f themes.xml
+          # Files whose names clashed during upload are written here in full.
+          cat > build.gradle.kts <<'EOF_FILE'
+          plugins {
+              id("com.android.application") version "9.3.0" apply false
+          }
+          EOF_FILE
+          cat > app/build.gradle.kts <<'EOF_FILE'
+          plugins {
+              id("com.android.application")
+          }
+
+          android {
+              namespace = "ir.golgoli.morning"
+              compileSdk = 36
+
+              defaultConfig {
+                  applicationId = "ir.golgoli.morning"
+                  minSdk = 26
+                  targetSdk = 36
+                  versionCode = 1
+                  versionName = "1.0"
+              }
+
+              // A fixed key, so every new build installs over the old one and keeps the child's flowers.
+              // Fine for family sharing. For Google Play, make your own private key and keep it out of the repo.
+              signingConfigs {
+                  create("family") {
+                      storeFile = file("golgoli-family.jks")
+                      storePassword = "golgoli-family"
+                      keyAlias = "golgoli"
+                      keyPassword = "golgoli-family"
+                  }
+              }
+
+              buildTypes {
+                  release {
+                      isMinifyEnabled = false
+                      signingConfig = signingConfigs.getByName("family")
+                  }
+              }
+
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+          }
+          EOF_FILE
+          cat > app/src/main/res/values/themes.xml <<'EOF_FILE'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+                  <item name="android:colorAccent">@color/pink</item>
+                  <item name="android:windowBackground">@color/bg</item>
+                  <item name="android:statusBarColor">@color/sky</item>
+                  <item name="android:navigationBarColor">@color/bg</item>
+                  <item name="android:windowLightStatusBar">true</item>
+              </style>
+          </resources>
+          EOF_FILE
+          cat > app/src/main/res/values-v27/themes.xml <<'EOF_FILE'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+                  <item name="android:colorAccent">@color/pink</item>
+                  <item name="android:windowBackground">@color/bg</item>
+                  <item name="android:statusBarColor">@color/sky</item>
+                  <item name="android:navigationBarColor">@color/bg</item>
+                  <item name="android:windowLightStatusBar">true</item>
+                  <item name="android:windowLightNavigationBar">true</item>
+              </style>
+          </resources>
+          EOF_FILE
+          cat > app/src/main/res/values-v29/themes.xml <<'EOF_FILE'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+                  <item name="android:colorAccent">@color/pink</item>
+                  <item name="android:windowBackground">@color/bg</item>
+                  <item name="android:statusBarColor">@color/sky</item>
+                  <item name="android:navigationBarColor">@color/bg</item>
+                  <item name="android:windowLightStatusBar">true</item>
+                  <item name="android:windowLightNavigationBar">true</item>
+                  <item name="android:forceDarkAllowed">false</item>
+              </style>
+          </resources>
+          EOF_FILE
+          find . -path ./.git -prune -o -type f -print | sort
+
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
