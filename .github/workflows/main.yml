@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,6 +16,10 @@ jobs:
       - name: Put files in their folders
         run: |
           set -e
+          # Newer copies uploaded into .github/workflows take priority.
+          for f in index.html strings.xml; do
+            if [ -f ".github/workflows/$f" ]; then mv -f ".github/workflows/$f" "./$f"; fi
+          done
           # The web upload put every file at the top level. Move each one to its place.
           mkdir -p gradle/wrapper app/src/main/java/ir/golgoli/morning app/src/main/assets/fonts \
             app/src/main/res/drawable app/src/main/res/mipmap-anydpi-v26 \
@@ -51,8 +58,8 @@ jobs:
                   applicationId = "ir.golgoli.morning"
                   minSdk = 26
                   targetSdk = 36
-                  versionCode = 1
-                  versionName = "1.0"
+                  versionCode = 2
+                  versionName = "2.0"
               }
 
               // A fixed key, so every new build installs over the old one and keeps the child's flowers.
@@ -132,8 +139,21 @@ jobs:
       - name: Build APK
         run: ./gradlew --no-daemon assembleRelease
 
+      - name: Name the APK
+        run: cp app/build/outputs/apk/release/app-release.apk Kianpour-Class1.apk
+
       - uses: actions/upload-artifact@v6
         with:
-          name: MorningFlowers-apk
-          path: app/build/outputs/apk/release/*.apk
+          name: Kianpour-Class1-apk
+          path: Kianpour-Class1.apk
           if-no-files-found: error
+
+      - name: Publish a release with the APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${{ github.run_number }}" Kianpour-Class1.apk \
+            --repo "${{ github.repository }}" \
+            --title "کلاس اول خانم کیان‌پور - نسخه ${{ github.run_number }}" \
+            --notes "فایل Kianpour-Class1.apk را دانلود و روی گوشی نصب کنید." \
+            --latest
