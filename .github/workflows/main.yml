@@ -58,8 +58,8 @@ jobs:
                   applicationId = "ir.golgoli.morning"
                   minSdk = 26
                   targetSdk = 36
-                  versionCode = 2
-                  versionName = "2.0"
+                  versionCode = 3
+                  versionName = "3.0"
               }
 
               // A fixed key, so every new build installs over the old one and keeps the child's flowers.
@@ -125,6 +125,434 @@ jobs:
               </style>
           </resources>
           EOF_FILE
+          # The app page and its name are written here, so this one file is enough.
+          cat > app/src/main/assets/index.html <<'EOF_FILE'
+          <!DOCTYPE html>
+          <html lang="fa" dir="rtl">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <meta name="mobile-web-app-capable" content="yes">
+          <meta name="theme-color" content="#8fd3ff">
+          <title>گل‌های خانم کیان‌پور</title>
+          <meta name="claude:search" content="A bright, cheerful Persian-language weekly chart for a first-grade student. Fourteen colorful daily tasks, including five daily prayers worth three flowers each, are ticked only after a grown-up answers a multiplication question. Flowers fill a children's garden over the week, and weekly totals unlock rewards. Similar to a sticker chart or chore tracker.">
+          <style>
+          @font-face{font-family:Vazirmatn;src:url("fonts/Vazirmatn-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+          @font-face{font-family:Vazirmatn;src:url("fonts/Vazirmatn-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+          @font-face{font-family:Vazirmatn;src:url("fonts/Vazirmatn-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+          </style>
+          <style>
+          /* VOICE: joyful and loud, celebrating a first-grader; grown-ups hold the key
+             IDEA: a sunny schoolyard week; every confirmed task plants flowers in a class garden
+             PICTURE: spinning sun and clouds on top, a fenced garden of 168 flower beds at the bottom
+             COLOUR and TYPE: sky blue to warm cream, candy colour per task; Vazirmatn 900/700
+             LAYOUT: one phone column — header, student name, today/week score, tasks, prayers, week, rewards, garden, reset */
+          :root{color-scheme:light;--ink:#3a2a6b;--soft:#7a6aa6;--pink:#ff4f9a;--sun:#ffc93c;--leaf:#2ecc8f;--line:#ece6ff;--violet:#5b3fd1}
+          *{box-sizing:border-box;min-width:0}
+          body{margin:0;color:var(--ink);font:16px/1.6 Vazirmatn,Tahoma,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;background:linear-gradient(180deg,#8fd3ff 0,#bfe8ff 260px,#fff3d6 900px,#ffe6f1 100%);min-height:100vh}
+          .wrap{max-width:560px;margin:0 auto;padding:0 14px;position:relative}
+          h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance}
+          button{font:inherit;color:inherit;cursor:pointer}
+          button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+          @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+          </style>
+          </head>
+          <body>
+          <style>
+          .sky{position:relative;overflow:hidden;padding:14px 0 6px}
+          .sunbox{position:absolute;top:-34px;left:-30px;width:150px;height:150px}
+          .rays{transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite}
+          @keyframes spin{to{transform:rotate(360deg)}}
+          .cloud{position:absolute;fill:#fff;opacity:.9;animation:drift 26s linear infinite}
+          @keyframes drift{from{transform:translateX(-60vw)}to{transform:translateX(110vw)}}
+          .bar{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:relative}
+          .bar h1{font-size:27px;font-weight:900;color:#fff;text-shadow:0 2px 0 #3d8fd6,0 4px 10px rgba(30,80,160,.25)}
+          .date{color:#24508a;font-size:15px;font-weight:700}
+          .chip{display:inline-block;margin-top:6px;background:#fff;color:var(--violet);border-radius:999px;padding:3px 14px;font-weight:900;font-size:15px;box-shadow:0 3px 0 #c9bdf7}
+          .pbtn{flex:none;border:0;background:#fff;color:var(--pink);border-radius:999px;padding:9px 15px;min-height:44px;font-size:14px;font-weight:900;box-shadow:0 4px 0 #ffc2dc}
+          .card{background:#fff;border-radius:26px;padding:16px;box-shadow:0 7px 0 rgba(90,60,180,.12);margin-top:16px}
+          .namebox h2{font-size:19px;font-weight:900}
+          .namebox .row{display:flex;gap:8px;margin-top:10px}
+          .namebox input{flex:1;font:inherit;font-size:18px;min-height:50px;border-radius:16px;border:3px solid var(--line);background:#faf8ff;color:var(--ink);padding:6px 12px}
+          .namebox button{flex:none;border:0;border-radius:16px;min-height:50px;padding:0 18px;font-weight:900;color:#fff;background:linear-gradient(90deg,#7c6cff,#29c4ff);box-shadow:0 4px 0 #4f3fc9}
+          .scores{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;position:relative}
+          .sc{background:rgba(255,255,255,.9);border-radius:24px;padding:14px;box-shadow:0 6px 0 rgba(120,90,200,.15)}
+          .sc small{display:block;font-weight:900;color:var(--soft);font-size:15px}
+          .sc b{display:block;font-size:clamp(40px,12vw,54px);font-weight:900;line-height:1.05;background:linear-gradient(90deg,#ff4f9a,#ff9a3c);-webkit-background-clip:text;background-clip:text;color:transparent}
+          .sc.wk b{background:linear-gradient(90deg,#1fbf7f,#29a0ff);-webkit-background-clip:text;background-clip:text}
+          .sc span{color:var(--soft);font-size:14px;font-weight:700}
+          .meter{height:16px;border-radius:99px;background:#f1ecff;margin-top:8px;overflow:hidden}
+          .meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff4f9a,#ffb02e,#ffe14d,#2ecc8f,#29c4ff,#7c6cff);transition:width .6s cubic-bezier(.3,1.6,.5,1)}
+          </style>
+          <header class="sky">
+           <svg class="sunbox" viewBox="0 0 150 150" aria-hidden="true">
+            <g class="rays" fill="#ffe27a"><rect x="71" y="2" width="8" height="30" rx="4"/><rect x="71" y="118" width="8" height="30" rx="4"/><rect x="2" y="71" width="30" height="8" rx="4"/><rect x="118" y="71" width="30" height="8" rx="4"/><rect x="71" y="2" width="8" height="30" rx="4" transform="rotate(45 75 75)"/><rect x="71" y="118" width="8" height="30" rx="4" transform="rotate(45 75 75)"/><rect x="2" y="71" width="30" height="8" rx="4" transform="rotate(45 75 75)"/><rect x="118" y="71" width="30" height="8" rx="4" transform="rotate(45 75 75)"/></g>
+            <circle cx="75" cy="75" r="36" fill="#ffc93c" stroke="#ffe27a" stroke-width="6"/>
+            <circle cx="63" cy="74" r="4" fill="#7a4a00"/><circle cx="87" cy="74" r="4" fill="#7a4a00"/>
+            <path d="M63 88 Q75 98 87 88" stroke="#7a4a00" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="56" cy="86" r="5" fill="#ff9a8a" opacity=".7"/><circle cx="94" cy="86" r="5" fill="#ff9a8a" opacity=".7"/>
+           </svg>
+           <svg class="cloud" style="top:64px;width:110px;animation-delay:-8s" viewBox="0 0 110 50" aria-hidden="true"><path d="M20 45a16 16 0 0 1 2-32 22 22 0 0 1 40-6 18 18 0 0 1 30 14 12 12 0 0 1-2 24z"/></svg>
+           <svg class="cloud" style="top:140px;width:80px;animation-duration:34s;animation-delay:-20s" viewBox="0 0 110 50" aria-hidden="true"><path d="M20 45a16 16 0 0 1 2-32 22 22 0 0 1 40-6 18 18 0 0 1 30 14 12 12 0 0 1-2 24z"/></svg>
+           <div class="wrap">
+            <div class="bar">
+             <div><h1>گل‌های خانم کیان‌پور</h1><div class="date" id="date"></div><span class="chip" id="nameChip" hidden></span></div>
+             <button class="pbtn" id="openParent">بزرگترها</button>
+            </div>
+            <div class="card namebox" id="nameBox" hidden>
+             <h2>اسم دانش‌آموز را بنویسید</h2>
+             <div class="sub">یک بار برای کل هفته</div>
+             <div class="row"><input id="nameIn" maxlength="30" autocomplete="off" aria-label="اسم دانش‌آموز"><button id="nameSave">ثبت اسم</button></div>
+            </div>
+            <div class="scores" style="margin-top:14px">
+             <div class="sc"><small>گل‌های امروز</small><b id="todayN">۰</b><span id="todayOf"></span><div class="meter"><i id="todayM"></i></div></div>
+             <div class="sc wk"><small>گل‌های این هفته</small><b id="weekN">۰</b><span id="weekOf"></span><div class="meter"><i id="weekM"></i></div></div>
+            </div>
+           </div>
+          </header>
+
+          <style>
+          .lockline{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700;color:var(--soft);margin:16px 0 2px}
+          .lockline svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2}
+          .grp{display:flex;align-items:center;justify-content:space-between;margin:18px 4px 8px}
+          .grp h2{font-size:21px;font-weight:900}
+          .grp span{font-size:14px;font-weight:900;color:var(--violet);background:#fff;border-radius:99px;padding:2px 12px}
+          .tasks{display:grid;gap:10px}
+          .task{display:flex;align-items:center;gap:12px;width:100%;border:3px solid transparent;background:var(--p);border-radius:22px;padding:10px 12px;min-height:68px;text-align:start;box-shadow:0 5px 0 rgba(90,60,180,.12);transition:transform .15s}
+          .task:active{transform:translateY(3px) scale(.99)}
+          .ic{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:var(--c);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+          .ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+          .tx{flex:1;display:flex;flex-direction:column}
+          .tname{font-size:17px;font-weight:900;line-height:1.35}
+          .pt{font-size:13px;font-weight:700;color:var(--soft)}
+          .tick{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--c);border:3px dashed var(--c)}
+          .tick svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+          .task.done{border-color:var(--c);background:#fff}
+          .task.done .tick{border:0;background:var(--c);color:#fff;animation:pop .5s cubic-bezier(.3,1.9,.5,1)}
+          .task:disabled{opacity:.55;cursor:default}
+          @keyframes pop{from{transform:scale(.2) rotate(-40deg)}to{transform:scale(1)}}
+          .win{display:none;margin-top:14px;border-radius:24px;padding:16px;background:linear-gradient(135deg,#ff4f9a,#ff9a3c,#ffc93c);color:#fff;font-weight:900;font-size:20px;text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+          .win.show{display:block;animation:pop .6s cubic-bezier(.3,1.8,.5,1)}
+          .note{font-size:13px;color:var(--soft);margin-top:10px;text-align:center}
+          </style>
+          <main class="wrap">
+           <div class="lockline"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>تیک هر کار را یکی از بزرگترها می‌زند</div>
+           <div class="grp"><h2>کارهای روزانه</h2><span id="g1"></span></div>
+           <div class="tasks" id="tasksA"></div>
+           <div class="grp"><h2>نمازها</h2><span id="g2"></span></div>
+           <div class="tasks" id="tasksB"></div>
+           <div class="win" id="win">هورا! همه‌ی گل‌های امروز را گرفتی!</div>
+           <p class="note" id="storeNote" hidden>این مرورگر اجازه‌ی ذخیره نمی‌دهد؛ تیک‌ها با بستن صفحه پاک می‌شوند.</p>
+
+          <style>
+          .sec h2{font-size:22px;font-weight:900}
+          .sub{color:var(--soft);font-size:15px}
+          .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+          .c{border-radius:16px;padding:6px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;background:#f4f0ff;color:var(--soft);font-weight:900}
+          .c small{font-size:14px}
+          .c b{font-size:16px;color:var(--ink)}
+          .c .mb{width:70%;height:40px;border-radius:8px;background:#e6dfff;display:flex;align-items:flex-end;overflow:hidden}
+          .c .mb i{display:block;width:100%;background:linear-gradient(0deg,#2ecc8f,#ffc93c);border-radius:6px}
+          .c.full{background:#ffe6f2}
+          .c.miss{opacity:.55}
+          .c.today{outline:3px solid var(--pink);outline-offset:1px}
+          .track{position:relative;height:18px;border-radius:99px;background:#f1ecff;margin:26px 0 6px}
+          .track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2ecc8f,#ffc93c,#ff4f9a);width:0;transition:width .6s}
+          .mk{position:absolute;top:-23px;font-size:12px;font-weight:900;transform:translateX(50%)}
+          .ladder{display:grid;gap:10px;margin-top:14px}
+          .rw{display:flex;align-items:center;gap:12px;border-radius:20px;padding:10px 12px;border:3px solid var(--line)}
+          .rw svg{flex:none;width:48px;height:48px}
+          .rw b{display:block;font-size:16px;line-height:1.4}
+          .rw span{font-size:14px;color:var(--soft)}
+          .rw.on{border-color:var(--leaf);background:#e6fbf1}
+          .goal{font-weight:900;margin-top:12px;color:var(--violet)}
+          </style>
+           <section class="card sec" aria-labelledby="wkTitle">
+            <h2 id="wkTitle">روزهای این هفته</h2>
+            <div class="sub" id="dayInfo"></div>
+            <div class="week" id="week"></div>
+           </section>
+
+           <section class="card sec" aria-labelledby="rTitle">
+            <h2 id="rTitle">جایزه‌های آخر هفته</h2>
+            <div class="track" aria-hidden="true"><i id="track"></i><span class="mk" id="mk1"></span><span class="mk" id="mk2"></span><span class="mk" style="right:100%" id="mk3"></span></div>
+            <div class="ladder">
+             <div class="rw" id="rA"><svg viewBox="0 0 48 48"><rect x="8" y="20" width="32" height="22" rx="3" fill="#ff4f9a"/><rect x="5" y="14" width="38" height="9" rx="3" fill="#ff7bb4"/><rect x="21" y="14" width="6" height="28" fill="#ffc93c"/><path d="M24 14c-4-8-13-8-11-2 2 4 11 2 11 2zm0 0c4-8 13-8 11-2-2 4-11 2-11 2z" fill="#ffc93c"/></svg><div><b id="tA"></b><span>جایزه به دلخواه</span></div></div>
+             <div class="rw" id="rB"><svg viewBox="0 0 48 48"><path d="M10 16h28l-3 26H13z" fill="#29c4ff"/><path d="M17 20v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#1f7fc4" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="31" r="5" fill="#ffc93c"/></svg><div><b id="tB"></b><span>جایزه‌ی زیر ۳۰۰ هزار تومان</span></div></div>
+             <div class="rw" id="rC"><svg viewBox="0 0 48 48"><rect x="6" y="28" width="22" height="14" rx="3" fill="#ff9ac4"/><rect x="6" y="24" width="22" height="6" rx="3" fill="#fff0a8"/><circle cx="17" cy="20" r="3" fill="#ff3b5c"/><path d="M31 26 37 44 43 26Z" fill="#e8a65d"/><circle cx="37" cy="21" r="7" fill="#9ad8ff"/></svg><div><b id="tC"></b><span>بستنی و کیک</span></div></div>
+             <div class="rw" id="rD"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="#a99ad6" stroke-width="3"/><circle cx="18" cy="21" r="2" fill="#a99ad6"/><circle cx="30" cy="21" r="2" fill="#a99ad6"/><path d="M17 31h14" stroke="#a99ad6" stroke-width="3" stroke-linecap="round"/></svg><div><b id="tD"></b><span>نیازمند تلاش بیشتر در هفته‌ی آینده</span></div></div>
+            </div>
+            <div class="goal" id="goal"></div>
+           </section>
+
+          <style>
+          .garden{margin-top:12px;border-radius:22px;overflow:hidden;background:#bfe8ff}
+          .garden svg{display:block;width:100%;height:auto}
+          .gmsg{text-align:center;font-weight:900;font-size:18px;color:var(--violet);margin-top:10px}
+          .fly{animation:fly 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+          @keyframes fly{50%{transform:translate(10px,-8px) rotate(8deg)}}
+          .reset{display:block;width:100%;margin:22px 0 40px;border:3px dashed #ff9ac4;background:#fff;color:#d92f78;border-radius:20px;min-height:54px;font-weight:900;font-size:17px}
+          </style>
+           <section class="card sec" aria-labelledby="gdTitle">
+            <h2 id="gdTitle">باغچه‌ی گل‌ها</h2>
+            <div class="sub" id="gSub"></div>
+            <div class="garden" id="garden"></div>
+            <div class="gmsg" id="gMsg"></div>
+           </section>
+
+           <button class="reset" id="resetBtn">ریست هفتگی (شروع هفته‌ی تازه)</button>
+          </main>
+
+          <style>
+          .ov{position:fixed;inset:0;background:rgba(40,25,90,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+          .ov.show{display:flex}
+          .box{background:#fff;border-radius:28px;padding:22px;width:min(440px,100%);max-height:90vh;overflow:auto;text-align:center;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+          .box h2{font-size:23px;font-weight:900;margin-bottom:6px}
+          .box p{margin:6px 0}
+          .box svg.prize{width:130px;height:130px}
+          .q{font-size:40px;font-weight:900;color:var(--violet);margin:10px 0 4px;direction:ltr}
+          .btn{border:0;border-radius:18px;min-height:50px;padding:10px 18px;font-weight:900;font-size:17px;background:linear-gradient(90deg,#ff4f9a,#ff8a3c);color:#fff;margin-top:12px;width:100%;box-shadow:0 4px 0 #d93a7e}
+          .btn.ghost{background:#fff;color:var(--ink);border:3px solid var(--line);box-shadow:none}
+          .box input{font:inherit;font-size:22px;width:100%;min-height:52px;border-radius:16px;border:3px solid var(--line);background:#faf8ff;color:var(--ink);padding:8px 12px;margin-top:6px;text-align:center}
+          .box label{display:block;text-align:start;font-weight:700;margin-top:10px;font-size:15px}
+          .box label+input{text-align:start;font-size:18px}
+          .err{color:#e2335c;font-weight:900;min-height:1.6em;margin-top:6px}
+          .shake{animation:shake .4s}
+          @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+          .hist{text-align:start;font-size:14px;color:var(--soft);margin-top:12px}
+          .conf{position:fixed;top:-20px;width:12px;height:16px;border-radius:3px;z-index:30;pointer-events:none;animation:fall 2.6s ease-in forwards}
+          @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+          </style>
+          <div class="ov" id="gOv" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+           <div class="box" id="gBox">
+            <h2 id="gTitle"></h2>
+            <p id="gText"></p>
+            <div class="q" id="gQ"></div>
+            <input id="gIn" inputmode="numeric" autocomplete="off" aria-label="جواب">
+            <div class="err" id="gErr"></div>
+            <button class="btn" id="gOk">تأیید</button>
+            <button class="btn ghost" id="gNo">انصراف</button>
+           </div>
+          </div>
+          <div class="ov" id="endOv" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+           <div class="box"><div id="endPic"></div><h2 id="endTitle"></h2><p id="endText"></p>
+            <button class="btn" id="endNew">بزرگترها: شروع هفته‌ی تازه</button></div>
+          </div>
+          <div class="ov" id="parOv" role="dialog" aria-modal="true" aria-labelledby="parTitle">
+           <div class="box">
+            <h2 id="parTitle">بخش بزرگترها</h2>
+            <label for="pName">اسم دانش‌آموز</label><input id="pName" maxlength="30">
+            <button class="btn" id="pSave">ذخیره‌ی اسم</button>
+            <div class="hist" id="hist"></div>
+            <button class="btn ghost" id="closePar">بستن</button>
+           </div>
+          </div>
+
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+           <symbol id="gf" viewBox="0 0 20 20"><g fill="currentColor"><circle cx="10" cy="4.5" r="4"/><circle cx="15.2" cy="8.3" r="4"/><circle cx="13.2" cy="14.5" r="4"/><circle cx="6.8" cy="14.5" r="4"/><circle cx="4.8" cy="8.3" r="4"/></g><circle cx="10" cy="10" r="3.4" fill="#ffd23f"/></symbol>
+          </svg>
+
+          <script>
+          {
+          const KEY='kianpour-flowers-v2';
+          const I_BED='<path d="M3 19V6M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>';
+          const I_DROP='<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/>';
+          const I_COMB='<rect x="3" y="7" width="18" height="5" rx="1.5"/><path d="M6 12v7M9 12v7M12 12v7M15 12v7M18 12v7"/>';
+          const I_BOWL='<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>';
+          const I_BOOK='<path d="M4 19V5a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13"/><path d="M9 7h6M9 11h4"/>';
+          const I_PLATE='<circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3"/><path d="M2 4v6M22 4v16"/>';
+          const I_ROOM='<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>';
+          const I_SHIRT='<path d="M8 3 4 6l2 4 2-1v12h8V9l2 1 2-4-4-3a4 4 0 0 1-8 0z"/>';
+          const I_FAM='<circle cx="7" cy="6" r="2.5"/><circle cx="17" cy="6" r="2.5"/><path d="M3 12a4 4 0 0 1 8 0M13 12a4 4 0 0 1 8 0M2 15h20M6 15v6M18 15v6"/>';
+          const I_PRAY='<path d="M6 21V11a6 6 0 0 1 12 0v10z"/><path d="M3 21h18M12 3v2"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/>';
+          const T=[
+           {n:'مرتب کردن تخت',p:1,i:I_BED,c:'#7c6cff'},
+           {n:'شستن دست و صورت',p:1,i:I_DROP,c:'#1fb0ea'},
+           {n:'مرتب کردن موها',p:1,i:I_COMB,c:'#ff4f9a'},
+           {n:'صبحانه خوردن به موقع',p:1,i:I_BOWL,c:'#ff9a1f'},
+           {n:'انجام تکالیف خانم کیان‌پور',p:1,i:I_BOOK,c:'#d94fd0'},
+           {n:'ناهار خوردن به موقع',p:1,i:I_PLATE,c:'#ff6a3d'},
+           {n:'مرتب کردن اتاق',p:1,i:I_ROOM,c:'#1fbf7f'},
+           {n:'قرار دادن لباس‌ها در جای خود پس از برگشتن به خانه',p:1,i:I_SHIRT,c:'#2f8cff'},
+           {n:'شام خوردن به موقع همراه خانواده',p:1,i:I_FAM,c:'#ff6f91'},
+           {n:'نماز صبح',p:3,i:I_PRAY,c:'#ff7fae',pr:1},
+           {n:'نماز ظهر',p:3,i:I_PRAY,c:'#f0a500',pr:1},
+           {n:'نماز عصر',p:3,i:I_PRAY,c:'#ff7a33',pr:1},
+           {n:'نماز مغرب',p:3,i:I_PRAY,c:'#a64dff',pr:1},
+           {n:'نماز عشاء',p:3,i:I_PRAY,c:'#4a5bd8',pr:1}
+          ];
+          const N=T.length, WEEK=7;
+          const DAYMAX=T.reduce((m,t)=>m+t.p,0);         // ۲۴ گل در روز
+          const WEEKMAX=DAYMAX*WEEK;                       // ۱۶۸ گل در هفته
+          const TIER_FULL=WEEKMAX, TIER_B=150, TIER_C=100; // جایزه‌ها
+          const GCOL=['#ff4f9a','#ffb02e','#7c6cff','#29c4ff','#ff6a3d','#e04fd0','#ff7fae','#4a5bd8'];
+          const WD=['ی','د','س','چ','پ','ج','ش'];
+          const LOCK='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+          const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></svg>';
+          const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+          const en=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+          const pad=n=>String(n).padStart(2,'0');
+          const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+          const parse=s=>{const p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])};
+          const add=(s,i)=>{const d=parse(s);return key(new Date(d.getFullYear(),d.getMonth(),d.getDate()+i))};
+          const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+          const today=()=>key(new Date());
+          const rand=k=>Math.floor(Math.random()*k);
+          const $=id=>document.getElementById(id);
+          const show=id=>$(id).classList.add('show'),hide=id=>$(id).classList.remove('show'),isOpen=id=>$(id).classList.contains('show');
+          const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+          let canStore=true,st=null;
+          try{const raw=localStorage.getItem(KEY);if(raw)st=JSON.parse(raw)}catch(e){canStore=false}
+          if(!st||typeof st!=='object')st={};
+          if(typeof st.start!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(st.start))st.start=today();
+          if(typeof st.name!=='string')st.name='';
+          if(!st.days||typeof st.days!=='object')st.days={};
+          if(!Array.isArray(st.history))st.history=[];
+          function save(){try{localStorage.setItem(KEY,JSON.stringify(st));canStore=true}catch(e){canStore=false}$('storeNote').hidden=canStore}
+
+          const dayArr=k=>{const a=Array.isArray(st.days[k])?st.days[k]:[];return T.map((_,i)=>Boolean(a[i]))};
+          const dayPts=k=>dayArr(k).reduce((m,v,i)=>m+(v?T[i].p:0),0);
+          function info(){
+           let n=diff(st.start,today())+1;
+           if(n<1){st.start=today();n=1;save()}
+           let f=0;for(let i=0;i<WEEK;i++)f+=dayPts(add(st.start,i));
+           return{n,ended:n>WEEK,f};
+          }
+
+          let ctx=null;
+          function ding(notes){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();notes.forEach((fq,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.12;o.type='triangle';o.frequency.value=fq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.4)})}catch(e){}}
+          function confetti(k){for(let i=0;i<k;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=GCOL[i%GCOL.length];d.style.animationDelay=Math.random()*.7+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}}
+
+          /* ---- grown-up check: a multiplication question before every protected action ---- */
+          let gateAns=0,gateCb=null;
+          function newQ(){const x=2+rand(8),y=2+rand(8);gateAns=x*y;$('gQ').textContent=`${fa(x)} × ${fa(y)} = ؟`;$('gIn').value=''}
+          function askGate(title,text,cb){$('gTitle').textContent=title;$('gText').textContent=text;$('gErr').textContent='';newQ();gateCb=cb;hide('endOv');show('gOv');setTimeout(()=>$('gIn').focus(),60)}
+          $('gOk').addEventListener('click',()=>{
+           const v=$('gIn').value.trim();
+           if(v!==''&&+en(v)===gateAns){const cb=gateCb;gateCb=null;hide('gOv');if(cb)cb();render()}
+           else{$('gErr').textContent='جواب درست نیست، این یکی را امتحان کنید';const b=$('gBox');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');newQ()}
+          });
+          $('gIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('gOk').click()});
+          $('gNo').addEventListener('click',()=>{gateCb=null;hide('gOv');render()});
+
+          function toggle(i){
+           if(info().ended)return;
+           const t=today(),a=dayArr(t);a[i]=!a[i];st.days[t]=a;save();
+           if(a.every(Boolean)){ding([523,659,784,1047,1319]);confetti(70)}else if(a[i]){ding(T[i].p>1?[660,880,1047]:[660,880]);confetti(T[i].p*6)}else ding([440]);
+          }
+
+          /* ---- garden: 168 beds, one per possible flower of the week ---- */
+          const COLS=12,ROWS=Math.ceil(WEEKMAX/COLS),GW=360,GH=96+ROWS*19;
+          const ORDER=Array.from({length:WEEKMAX},(_,k)=>(k*73)%WEEKMAX); // scatter planting across the bed
+          function garden(f){
+           let s=`<svg viewBox="0 0 ${GW} ${GH}" role="img" aria-label="باغچه با ${fa(f)} گل">`;
+           s+=`<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe28a"/><stop offset="1" stop-color="#4cc46a"/></linearGradient></defs>`;
+           s+=`<rect width="${GW}" height="${GH}" fill="#bfe8ff"/><path d="M0 70 Q60 40 120 62 T240 58 T360 54 V${GH} H0Z" fill="#a8e6a0"/><path d="M0 84 Q90 66 180 80 T360 76 V${GH} H0Z" fill="url(#gr)"/>`;
+           s+=`<g fill="#fff" opacity=".9"><circle cx="40" cy="26" r="10"/><circle cx="54" cy="22" r="13"/><circle cx="68" cy="27" r="9"/><circle cx="292" cy="30" r="9"/><circle cx="305" cy="25" r="12"/><circle cx="318" cy="30" r="8"/></g>`;
+           for(let k=0;k<WEEKMAX;k++){
+            const r=Math.floor(k/COLS),c=k%COLS,x=16+c*29+(r%2?8:0)+((r*31+c*17)%5-2),y=GH-26-r*19+((r*13+c*7)%3-1);
+            if(ORDER[k]<f){const col=GCOL[(k*5)%GCOL.length];
+             s+=`<path d="M${x} ${y} v-7" stroke="#2a9a4f" stroke-width="2"/><use href="#gf" x="${x-8}" y="${y-23}" width="16" height="16" style="color:${col}"/>`;
+            }else s+=`<ellipse cx="${x}" cy="${y}" rx="5" ry="2.4" fill="#7a5230" opacity=".35"/>`;
+           }
+           for(let x=4;x<GW;x+=18)s+=`<path d="M${x} ${GH} v-20 l5 -6 l5 6 v20z" fill="#fff4dc" stroke="#e0c9a0"/>`;
+           s+=`<rect x="0" y="${GH-14}" width="${GW}" height="4" fill="#e0c9a0"/>`;
+           if(f>=WEEKMAX)s+=`<g class="fly"><path d="M150 40c-12-12-22 0-12 8 10 6 12-8 12-8zm0 0c12-12 22 0 12 8-10 6-12-8-12-8z" fill="#ff4f9a"/><path d="M150 36v16" stroke="#3a2a6b" stroke-width="2"/></g><g class="fly" style="animation-delay:-2s"><path d="M250 50c-10-10-18 0-10 7 8 5 10-7 10-7zm0 0c10-10 18 0 10 7-8 5-10-7-10-7z" fill="#7c6cff"/><path d="M250 46v13" stroke="#3a2a6b" stroke-width="2"/></g>`;
+           return s+'</svg>';
+          }
+
+          function tierOf(f){return f>=TIER_FULL?'A':f>=TIER_B?'B':f>=TIER_C?'C':'D'}
+
+          function taskHtml(i,a,ended){const t=T[i];
+           return `<button class="task${a[i]?' done':''}" style="--c:${t.c};--p:${t.c}1f" data-i="${i}" aria-pressed="${a[i]}"${ended?' disabled':''}><span class="ic"><svg viewBox="0 0 24 24">${t.i}</svg></span><span class="tx"><span class="tname">${esc(t.n)}</span><span class="pt">+${fa(t.p)} گل</span></span><span class="tick">${a[i]?CHECK:LOCK}</span></button>`}
+
+          function render(){
+           const I=info(),t=today(),a=dayArr(t),tp=dayPts(t),all=a.every(Boolean);
+           try{$('date').textContent=new Date().toLocaleDateString('fa-IR',{weekday:'long',day:'numeric',month:'long'})}catch(e){$('date').textContent=fa(t)}
+           $('nameChip').hidden=!st.name;$('nameChip').textContent=st.name?'دانش‌آموز: '+st.name:'';
+           $('nameBox').hidden=!!st.name;
+           $('todayN').textContent=fa(tp);$('todayOf').textContent=`از ${fa(DAYMAX)} گل`;$('todayM').style.width=tp/DAYMAX*100+'%';
+           $('weekN').textContent=fa(I.f);$('weekOf').textContent=`از ${fa(WEEKMAX)} گل`;$('weekM').style.width=I.f/WEEKMAX*100+'%';
+           let hA='',hB='';for(let i=0;i<N;i++){if(T[i].pr)hB+=taskHtml(i,a,I.ended);else hA+=taskHtml(i,a,I.ended)}
+           $('tasksA').innerHTML=hA;$('tasksB').innerHTML=hB;
+           const sA=T.reduce((m,x,i)=>m+(!x.pr&&a[i]?x.p:0),0),mA=T.reduce((m,x)=>m+(x.pr?0:x.p),0);
+           $('g1').textContent=`${fa(sA)} از ${fa(mA)} گل`;$('g2').textContent=`${fa(tp-sA)} از ${fa(DAYMAX-mA)} گل`;
+           $('win').classList.toggle('show',all&&!I.ended);
+           $('storeNote').hidden=canStore;
+           $('dayInfo').textContent=I.ended?'۷ روز این هفته تمام شد':`روز ${fa(I.n)} از ۷ — هر روز تا ${fa(DAYMAX)} گل`;
+           let w='';
+           for(let i=0;i<WEEK;i++){const k=add(st.start,i),p=dayPts(k),isT=i===I.n-1,past=i<I.n-1;
+            w+=`<div class="c${p===DAYMAX?' full':past&&p===0?' miss':''}${isT?' today':''}"><small>${WD[parse(k).getDay()]}</small><span class="mb"><i style="height:${p/DAYMAX*100}%"></i></span><b>${fa(p)}</b></div>`}
+           $('week').innerHTML=w;
+           $('track').style.width=Math.min(I.f,WEEKMAX)/WEEKMAX*100+'%';
+           $('mk1').style.right=TIER_C/WEEKMAX*100+'%';$('mk1').textContent=fa(TIER_C);
+           $('mk2').style.right=TIER_B/WEEKMAX*100+'%';$('mk2').textContent=fa(TIER_B);
+           $('mk3').textContent=fa(WEEKMAX);
+           $('tA').textContent=`همه‌ی گل‌های هفته (${fa(TIER_FULL)} گل)`;
+           $('tB').textContent=`${fa(TIER_B)} تا ${fa(TIER_FULL-1)} گل`;
+           $('tC').textContent=`${fa(TIER_C)} تا ${fa(TIER_B-1)} گل`;
+           $('tD').textContent=`کمتر از ${fa(TIER_C)} گل`;
+           const tr=tierOf(I.f);['A','B','C','D'].forEach(x=>$('r'+x).classList.toggle('on',x===tr&&(x!=='D'||I.ended)));
+           const left=I.ended?0:(WEEK-I.n)*DAYMAX+(DAYMAX-tp),max=I.f+left;
+           let msg;
+           if(I.f>=TIER_FULL)msg='همه‌ی گل‌های هفته! جایزه به دلخواه';
+           else{const nx=I.f>=TIER_B?[TIER_FULL,'جایزه‌ی دلخواه']:I.f>=TIER_C?[TIER_B,'جایزه‌ی زیر ۳۰۰ هزار تومان']:[TIER_C,'بستنی و کیک'];
+            if(I.ended)msg=tr==='D'?'این هفته نیازمند تلاش بیشتر بود':'این هفته تمام شد';
+            else if(max>=nx[0])msg=`${fa(nx[0]-I.f)} گل دیگه تا ${nx[1]}`;
+            else msg=tr==='D'?'هر گل مهمه! هفته‌ی بعد بیشتر تلاش می‌کنیم':'جایزه‌ی فعلی‌ات رو نگه دار، آفرین!';}
+           $('goal').textContent=msg;
+           $('garden').innerHTML=garden(I.f);
+           $('gSub').textContent=`${fa(I.f)} گل از ${fa(WEEKMAX)} گل کاشته شده`;
+           $('gMsg').textContent=I.f>=WEEKMAX?'هورا! باغچه پر از گل شد!':I.f===0?'با اولین تیک، اولین گل می‌روید':`${fa(WEEKMAX-I.f)} جای خالی دیگه تا باغچه‌ی پر از گل`;
+           if(I.ended&&!isOpen('gOv')&&!isOpen('parOv'))showEnd(I.f);else hide('endOv');
+          }
+
+          function showEnd(f){
+           const tr=tierOf(f),nm=st.name?st.name+' عزیز، ':'';
+           const pic=$('r'+tr).querySelector('svg').outerHTML.replace('<svg','<svg class="prize"');
+           const ti={A:'جایزه به دلخواه!',B:'جایزه‌ی زیر ۳۰۰ هزار تومان!',C:'بستنی و کیک!',D:'هفته‌ی بعد بیشتر تلاش می‌کنیم'}[tr];
+           $('endPic').innerHTML=pic;$('endTitle').textContent=ti;
+           $('endText').textContent=`${nm}این هفته ${fa(f)} گل گرفتی.`+(tr==='D'?' هفته‌ی بعد می‌تونی گل‌های بیشتری بکاری!':' آفرین!');
+           show('endOv');
+          }
+
+          function resetWeek(){const I=info();st.history.push({start:st.start,name:st.name,flowers:I.f});st.start=today();st.days={};st.name='';save();hide('parOv')}
+
+          function onTask(e){
+           const b=e.target.closest('.task');if(!b||b.disabled)return;
+           const i=+b.dataset.i,done=dayArr(today())[i],nm=T[i].n;
+           askGate(done?'برداشتن تیک':'تأیید بزرگترها',done?`تیکِ «${nm}» برداشته شود؟ جواب بدهید:`:`«${nm}» انجام شد؟ برای تأیید جواب بدهید:`,()=>toggle(i));
+          }
+          $('tasksA').addEventListener('click',onTask);$('tasksB').addEventListener('click',onTask);
+
+          $('nameSave').addEventListener('click',()=>{const v=$('nameIn').value.trim().slice(0,30);if(!v){$('nameIn').focus();return}st.name=v;save();ding([660,880]);render()});
+          $('nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('nameSave').click()});
+
+          $('openParent').addEventListener('click',()=>askGate('بخش بزرگترها','برای ورود جواب بدهید:',()=>{
+           $('pName').value=st.name;const I=info();
+           $('hist').innerHTML=`شروع این هفته: ${esc(fa(st.start))} — ${fa(I.f)} گل`+(st.history.length?'<br>هفته‌های قبل:<br>'+st.history.slice(-8).reverse().map(h=>`${esc(fa(h.start))}${h.name?' — '+esc(h.name):''}: ${fa(h.flowers)} گل`).join('<br>'):'');
+           show('parOv')}));
+          $('pSave').addEventListener('click',()=>{st.name=$('pName').value.trim().slice(0,30);save();hide('parOv');render()});
+          $('closePar').addEventListener('click',()=>{hide('parOv');render()});
+          const askReset=()=>askGate('ریست هفتگی','همه‌ی گل‌های این هفته و اسم دانش‌آموز پاک می‌شود و هفته‌ی تازه از امروز شروع می‌شود. برای تأیید جواب بدهید:',resetWeek);
+          $('resetBtn').addEventListener('click',askReset);
+          $('endNew').addEventListener('click',askReset);
+
+          document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+          let last=today();setInterval(()=>{if(today()!==last){last=today();render()}},60000);
+          save();render();
+          }
+          </script>
+          </body>
+          </html>
+          EOF_FILE
+          cat > app/src/main/res/values/strings.xml <<'EOF_FILE'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <string name="app_name">گل‌های خانم کیان‌پور</string>
+          </resources>
+          EOF_FILE
           find . -path ./.git -prune -o -type f -print | sort
 
       - uses: actions/setup-java@v5
@@ -140,20 +568,20 @@ jobs:
         run: ./gradlew --no-daemon assembleRelease
 
       - name: Name the APK
-        run: cp app/build/outputs/apk/release/app-release.apk Kianpour-Class1.apk
+        run: cp app/build/outputs/apk/release/app-release.apk Kianpour-Flowers.apk
 
       - uses: actions/upload-artifact@v6
         with:
-          name: Kianpour-Class1-apk
-          path: Kianpour-Class1.apk
+          name: Kianpour-Flowers-apk
+          path: Kianpour-Flowers.apk
           if-no-files-found: error
 
       - name: Publish a release with the APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v${{ github.run_number }}" Kianpour-Class1.apk \
+          gh release create "v${{ github.run_number }}" Kianpour-Flowers.apk \
             --repo "${{ github.repository }}" \
-            --title "کلاس اول خانم کیان‌پور - نسخه ${{ github.run_number }}" \
-            --notes "فایل Kianpour-Class1.apk را دانلود و روی گوشی نصب کنید." \
+            --title "گل‌های خانم کیان‌پور - نسخه ${{ github.run_number }}" \
+            --notes "فایل Kianpour-Flowers.apk را دانلود و روی گوشی نصب کنید." \
             --latest
